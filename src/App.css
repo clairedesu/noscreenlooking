@@ -1,0 +1,184 @@
+/* ============================================================
+   src/App.css — replace the Vite scaffold's file with this
+   Modern-ish 2026 styling: no frameworks, just clean CSS.
+   ============================================================ */
+
+/* :root sets reusable values via CSS custom properties
+   ("variables"). Change --accent to retheme the whole page. */
+:root {
+  --bg: #12121a;
+  --panel: #1b1b26;
+  --text: #e8e8f0;
+  --muted: #9a9aae;
+  --accent: #6d4aff;
+  --accent-hover: #85c9ff;
+}
+
+/* A light "reset" — strips browser defaults so margins behave. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #2a2a38;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.topbar nav {
+  display: gap 1.25rem; /* fallback */
+  display: flex;
+  gap: 1.25rem;
+}
+
+.topbar a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.topbar a:hover {
+  color: var(--text);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  text-align: center;
+  padding: 5rem 1.5rem 3.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.button.ghost:hover {
+  background: rgba(109, 74, 255, 0.12);
+}
+
+/* ---------- Content panels ---------- */
+
+.panel {
+  max-width: 44rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  background: var(--panel);
+  border: 1px solid #2a2a38;
+  border-radius: 12px;
+}
+
+.panel h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.3rem;
+}
+
+.panel p + p {
+  margin-top: 0.75rem;
+}
+
+.panel ul {
+  margin: 0.75rem 0 0 1.25rem;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-top: 1px solid #2a2a38;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.egg {
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.35;
+  font-size: 1.1rem;
+  margin-left: 0.5rem;
+}
+
+.egg:hover {
+  opacity: 1;
+}
+
+.hint {
+  margin-top: 0.75rem;
+  color: var(--accent);
+  font-style: italic;
+  animation: fade-in 0.6s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
